@@ -1,4 +1,4 @@
-package io.github.manasmods.template.fabric.client;
+package io.github.manasmods.noamhs_demonized_tensura.fabric.client;
 
 import net.fabricmc.api.ClientModInitializer;
 
