@@ -1,5 +1,5 @@
 plugins {
-    id 'dev.architectury.loom' version '1.7-SNAPSHOT' apply false
+    id 'dev.architectury.loom' version '1.9.420' apply false
     id 'architectury-plugin' version '3.4-SNAPSHOT'
     id 'com.github.johnrengelman.shadow' version '8.1.1' apply false
     id "io.freefair.lombok" version "8.10" apply false
@@ -54,7 +54,7 @@ subprojects {
     }
 
     loom {
-        enableTransitiveAccessWideners = true
+        enableTransitiveAccessWideners = false
 
         runConfigs.each {
             it.setIdeConfigGenerated(false)
@@ -106,7 +106,13 @@ subprojects {
             url = 'https://nexus.nighti.dev/repository/manasmods-public/'
         }
 
-        exclusiveContent {
+        mavenCentral()
+        // Add this specific block:
+        //flatDir {
+          //  dirs rootProject.file('libs')
+        //}
+
+            exclusiveContent {
             forRepository {
                 maven {
                     name = "Modrinth"
@@ -162,7 +168,10 @@ subprojects {
             neoForge "net.neoforged:neoforge:$rootProject.neoforge_version"
             modImplementation "dev.architectury:architectury-neoforge:$rootProject.architectury_api_version"
 
-            common(project(path: ':common', configuration: 'namedElements')) { transitive false }
+            common(project(path: ':common', configuration: 'namedElements')) {
+                transitive = false
+                exclude group: 'net.fabricmc', module: 'fabric-loader'
+            }
             shadowBundle project(path: ':common', configuration: 'transformProductionNeoForge')
 
             implementation "io.github.manasmods:manascore-attribute-neoforge:$rootProject.manasCoreVersion"
