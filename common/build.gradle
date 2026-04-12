@@ -3,12 +3,14 @@
 //}
 
 dependencies {
-    modImplementation files("${rootProject.projectDir}/libs/tensura-neoforge-2.0.0.3.jar")
-    modImplementation files("${rootProject.projectDir}/libs/manascore-neoforge-4.0.0.1.jar")
-    modImplementation files("${rootProject.projectDir}/libs/geckolib-neoforge-1.21.1-4.8.4.jar")
-    modImplementation files("${rootProject.projectDir}/libs/TerraBlender-neoforge-1.21.1-4.1.0.8.jar")
-    modImplementation files("${rootProject.projectDir}/libs/SmartBrainLib-neoforge-1.21.1-1.16.11.jar")
+    // Wrap the files call in modImplementation to ensure they are remapped for development
+    modImplementation(files("${rootProject.projectDir}/libs/manascore-neoforge-4.0.0.1.jar"))
+    modImplementation(files("${rootProject.projectDir}/libs/tensura-neoforge-2.0.0.3.jar"))
+
+    // Do the same for your other libs if they contain code you need to reference
+    modImplementation(files("${rootProject.projectDir}/libs/geckolib-neoforge-1.21.1-4.8.4.jar"))
 }
+
 
 
 sourceSets {
