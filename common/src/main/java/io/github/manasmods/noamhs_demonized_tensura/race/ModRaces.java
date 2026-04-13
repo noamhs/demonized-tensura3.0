@@ -17,8 +17,7 @@ public class ModRaces {
      * Registers the Demon God Spawn race.
      * The ID "demon_god_spawn" must match your JSON file name.
      */
-    public static final RegistrySupplier<ManasRace> DEMON_GOD_SPAWN =
-            RACES.register("demon_god_spawn", () -> new DemonGodSpawn());
+
 
     /**
      * This method must be called from your main mod class's init() method.
@@ -26,4 +25,9 @@ public class ModRaces {
     public static void init() {
         RACES.register();
     }
+    public static final RegistrySupplier<ManasRace> DEMON_GOD_SPAWN =
+            RACES.register("demon_god_spawn", () -> (ManasRace) new DemonGodSpawn());
+
+    public static final RegistrySupplier<ManasRace> DEMON_GOD =
+            RACES.register("demon_god", () -> (ManasRace) new DemonGod());
 }

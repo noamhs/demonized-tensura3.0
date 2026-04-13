@@ -1,0 +1,34 @@
+{
+  "name": "noamhs_demonized_tensura.race.demon_god_spawn",
+  "description": "noamhs_demonized_tensura.race.demon_god_spawn.desc",
+  "base_ep": 50000.0,
+  "attributes": {
+    "tensura:health_multiplier": 5.0,
+    "tensura:hp": 100.0,
+    "tensura:attack_damage": 5.0
+  },
+  "magicule_multiplier": 50.0,
+  "intrinsic_skills": [
+    "tensura:magic_perception",
+    "tensura:thought_acceleration",
+    "tensura:ultraspeed_regeneration",
+    "tensura:magic_resistance",
+    "tensura:spiritual_attack_resistance"
+  ],
+  "starting_unique_skills": [
+    "tensura:great_sage",
+    "tensura:pride",
+    "tensura:lust"
+  ],
+  "evolution_tree": [
+    {
+      "race": "noamhs_demonized_tensura:demon_god",
+      "required_ep": 100000,
+      "use_souls": false,
+      "display": {
+        "title": "Demon God",
+        "icon": "minecraft:nether_star"
+      }
+    }
+  ]
+}

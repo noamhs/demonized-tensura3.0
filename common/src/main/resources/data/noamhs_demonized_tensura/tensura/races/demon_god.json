@@ -1,0 +1,16 @@
+{
+  "name": "noamhs_demonized_tensura.race.demon_god",
+  "description": "noamhs_demonized_tensura.race.demon_god.desc",
+  "max_health": 50000,
+  "base_ep": 100000,
+  "magicule_multiplier": 100.0,
+  "intrinsic_skills": [
+    "tensura:magic_perception",
+    "tensura:thought_acceleration",
+    "tensura:multidimensional_barrier",
+    "tensura:haki"
+  ],
+  "starting_unique_skills": [
+    "tensura:beelzebub"
+  ]
+}
